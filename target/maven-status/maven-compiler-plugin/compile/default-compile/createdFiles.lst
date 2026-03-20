@@ -1,0 +1,8 @@
+com\weather\model\CurrentWeather.class
+com\weather\model\ForecastResponse.class
+com\weather\model\ForecastItem.class
+com\weather\config\CorsConfig.class
+com\weather\service\WeatherService.class
+com\weather\controller\WeatherController.class
+com\weather\WeatherApplication.class
+com\weather\config\CorsConfig$1.class

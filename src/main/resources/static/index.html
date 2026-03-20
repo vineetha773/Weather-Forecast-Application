@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time weather forecast app showing temperature, humidity, and 5-day forecast powered by OpenWeatherMap.">
+    <title>WeatherScope – Live Weather Forecast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Animated background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🌤️</span>
+                <span class="logo-text">WeatherScope</span>
+            </div>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <!-- Search Bar -->
+        <section class="search-section" aria-label="City search">
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="cityInput"
+                    class="search-input"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                    aria-label="Enter city name"
+                />
+                <button id="searchBtn" class="search-btn" aria-label="Search weather">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="quick-cities">
+                <span class="quick-label">Popular:</span>
+                <button class="quick-btn" data-city="London">London</button>
+                <button class="quick-btn" data-city="New York">New York</button>
+                <button class="quick-btn" data-city="Tokyo">Tokyo</button>
+                <button class="quick-btn" data-city="Mumbai">Mumbai</button>
+                <button class="quick-btn" data-city="Paris">Paris</button>
+                <button class="quick-btn" data-city="Sydney">Sydney</button>
+            </div>
+        </section>
+
+        <!-- Error Message -->
+        <div id="errorBanner" class="error-banner hidden" role="alert">
+            <span class="error-icon">⚠️</span>
+            <span id="errorText">An error occurred.</span>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner hidden" aria-live="polite">
+            <div class="spinner-ring"></div>
+            <p class="loading-text">Fetching weather data...</p>
+        </div>
+
+        <!-- Main Weather Content -->
+        <main id="weatherContent" class="weather-content hidden" aria-live="polite">
+
+            <!-- Current Weather Card -->
+            <section class="current-weather-card" id="currentCard">
+                <div class="current-top">
+                    <div class="current-location">
+                        <h1 class="city-name" id="cityName">—</h1>
+                        <p class="country-name" id="countryName">—</p>
+                        <p class="current-time" id="currentTime">—</p>
+                    </div>
+                    <div class="current-icon-wrap">
+                        <img id="weatherIcon" class="weather-icon" src="" alt="Weather icon">
+                        <p class="weather-desc" id="weatherDesc">—</p>
+                    </div>
+                </div>
+
+                <div class="current-temp-wrap">
+                    <span class="main-temp" id="mainTemp">—</span>
+                    <span class="temp-unit">°C</span>
+                </div>
+                <p class="feels-like" id="feelsLike">Feels like —°C</p>
+                <div class="temp-range" id="tempRange">
+                    <span class="temp-high">↑ —°C</span>
+                    <span class="temp-divider">|</span>
+                    <span class="temp-low">↓ —°C</span>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card" id="statHumidity">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-value" id="humidity">—</div>
+                        <div class="stat-label">Humidity</div>
+                    </div>
+                    <div class="stat-card" id="statWind">
+                        <div class="stat-icon">💨</div>
+                        <div class="stat-value" id="windSpeed">—</div>
+                        <div class="stat-label">Wind Speed</div>
+                    </div>
+                    <div class="stat-card" id="statPressure">
+                        <div class="stat-icon">🌡️</div>
+                        <div class="stat-value" id="pressure">—</div>
+                        <div class="stat-label">Pressure</div>
+                    </div>
+                    <div class="stat-card" id="statVisibility">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-value" id="visibility">—</div>
+                        <div class="stat-label">Visibility</div>
+                    </div>
+                    <div class="stat-card" id="statSunrise">
+                        <div class="stat-icon">🌅</div>
+                        <div class="stat-value" id="sunrise">—</div>
+                        <div class="stat-label">Sunrise</div>
+                    </div>
+                    <div class="stat-card" id="statSunset">
+                        <div class="stat-icon">🌇</div>
+                        <div class="stat-value" id="sunset">—</div>
+                        <div class="stat-label">Sunset</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast Section -->
+            <section class="forecast-section">
+                <h2 class="section-title">
+                    <span class="title-icon">📅</span>
+                    5-Day Forecast
+                </h2>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Forecast cards injected by JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Welcome screen (shown before first search) -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-icon">🌍</div>
+            <h2 class="welcome-title">Discover the Weather</h2>
+            <p class="welcome-subtitle">Search for any city worldwide to get real-time weather conditions and a 5-day forecast.</p>
+        </div>
+
+        <footer class="app-footer">
+            <p>Powered by <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
