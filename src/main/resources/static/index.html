@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Real-time weather forecast app showing temperature, humidity, and 5-day forecast powered by OpenWeatherMap.">
-    <title>WeatherScope – Live Weather Forecast</title>
+    <meta name="description"
+        content="Real-time weather forecast app showing temperature, humidity, and 5-day forecast powered by OpenWeatherMap.">
+    <title>WeatherScope – Real-Time Weather Metrics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- Animated background blobs -->
@@ -31,18 +35,12 @@
         <!-- Search Bar -->
         <section class="search-section" aria-label="City search">
             <div class="search-container">
-                <input
-                    type="text"
-                    id="cityInput"
-                    class="search-input"
-                    placeholder="Search for a city..."
-                    autocomplete="off"
-                    aria-label="Enter city name"
-                />
+                <input type="text" id="cityInput" class="search-input" placeholder="Search for a city..."
+                    autocomplete="off" aria-label="Enter city name" />
                 <button id="searchBtn" class="search-btn" aria-label="Search weather">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
                     </svg>
                 </button>
             </div>
@@ -147,9 +145,26 @@
 
         <!-- Welcome screen (shown before first search) -->
         <div id="welcomeScreen" class="welcome-screen">
-            <div class="welcome-icon">🌍</div>
-            <h2 class="welcome-title">Discover the Weather</h2>
-            <p class="welcome-subtitle">Search for any city worldwide to get real-time weather conditions and a 5-day forecast.</p>
+            <div class="welcome-content">
+                <div class="welcome-icon">🌍</div>
+                <h2 class="welcome-title">Discover the Weather</h2>
+                <p class="welcome-subtitle">Search for any city worldwide to get real-time weather conditions and a
+                    5-day forecast.</p>
+            </div>
+
+            <!-- Native Glassmorphism Carousel -->
+            <div class="native-carousel-container">
+                <div class="native-carousel" id="nativeCarousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Slides injected by JS -->
+                    </div>
+                </div>
+                <div class="carousel-nav">
+                    <button class="nav-btn prev-btn" id="prevSlide" aria-label="Previous slide">❮</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                    <button class="nav-btn next-btn" id="nextSlide" aria-label="Next slide">❯</button>
+                </div>
+            </div>
         </div>
 
         <footer class="app-footer">
@@ -159,4 +174,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

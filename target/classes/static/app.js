@@ -3,22 +3,23 @@
  * Fetches weather data from Spring Boot backend and renders it dynamically
  */
 
-const API_BASE = '/api/weather';
+const API_BASE = 'http://localhost:8080/api/weather';
 
 // DOM Elements
-const cityInput     = document.getElementById('cityInput');
-const searchBtn     = document.getElementById('searchBtn');
+const cityInput = document.getElementById('cityInput');
+const searchBtn = document.getElementById('searchBtn');
 const weatherContent = document.getElementById('weatherContent');
-const welcomeScreen  = document.getElementById('welcomeScreen');
+const welcomeScreen = document.getElementById('welcomeScreen');
 const loadingSpinner = document.getElementById('loadingSpinner');
-const errorBanner    = document.getElementById('errorBanner');
-const errorText      = document.getElementById('errorText');
-const forecastGrid   = document.getElementById('forecastGrid');
-const headerDate     = document.getElementById('headerDate');
+const errorBanner = document.getElementById('errorBanner');
+const errorText = document.getElementById('errorText');
+const forecastGrid = document.getElementById('forecastGrid');
+const headerDate = document.getElementById('headerDate');
 
 // ── Initialise ──────────────────────────────────────────────
 function init() {
     renderHeaderDate();
+    initCarousel();
 
     // Search button click
     searchBtn.addEventListener('click', handleSearch);
@@ -94,20 +95,20 @@ async function fetchForecast(city) {
 
 // ── Render Current Weather ───────────────────────────────────
 function renderCurrentWeather(data) {
-    document.getElementById('cityName').textContent    = data.city;
+    document.getElementById('cityName').textContent = data.city;
     document.getElementById('countryName').textContent = `📍 ${data.country}`;
     document.getElementById('currentTime').textContent = formatDateTime(data.dt);
-    document.getElementById('mainTemp').textContent    = Math.round(data.temperature);
-    document.getElementById('feelsLike').textContent   = `Feels like ${Math.round(data.feelsLike)}°C`;
+    document.getElementById('mainTemp').textContent = Math.round(data.temperature);
+    document.getElementById('feelsLike').textContent = `Feels like ${Math.round(data.feelsLike)}°C`;
     document.getElementById('weatherDesc').textContent = data.description;
-    document.getElementById('humidity').textContent    = `${data.humidity}%`;
-    document.getElementById('windSpeed').textContent   = `${data.windSpeed} m/s`;
-    document.getElementById('pressure').textContent    = `${data.pressure} hPa`;
-    document.getElementById('visibility').textContent  = data.visibility >= 1000
+    document.getElementById('humidity').textContent = `${data.humidity}%`;
+    document.getElementById('windSpeed').textContent = `${data.windSpeed} m/s`;
+    document.getElementById('pressure').textContent = `${data.pressure} hPa`;
+    document.getElementById('visibility').textContent = data.visibility >= 1000
         ? `${(data.visibility / 1000).toFixed(1)} km`
         : `${data.visibility} m`;
-    document.getElementById('sunrise').textContent     = formatTime(data.sunrise);
-    document.getElementById('sunset').textContent      = formatTime(data.sunset);
+    document.getElementById('sunrise').textContent = formatTime(data.sunrise);
+    document.getElementById('sunset').textContent = formatTime(data.sunset);
 
     const tempRange = document.getElementById('tempRange');
     tempRange.innerHTML = `
@@ -160,15 +161,15 @@ function renderForecast(data) {
 function applyWeatherTheme(condition) {
     const card = document.getElementById('currentCard');
     const themes = {
-        Clear:       'rgba(255, 200, 50, 0.06)',
-        Clouds:      'rgba(150, 160, 180, 0.08)',
-        Rain:        'rgba(70, 130, 200, 0.10)',
-        Drizzle:     'rgba(100, 160, 220, 0.08)',
-        Thunderstorm:'rgba(120, 60, 220, 0.10)',
-        Snow:        'rgba(220, 240, 255, 0.10)',
-        Mist:        'rgba(180, 190, 200, 0.08)',
-        Fog:         'rgba(180, 190, 200, 0.08)',
-        Haze:        'rgba(200, 180, 140, 0.08)',
+        Clear: 'rgba(255, 200, 50, 0.06)',
+        Clouds: 'rgba(150, 160, 180, 0.08)',
+        Rain: 'rgba(70, 130, 200, 0.10)',
+        Drizzle: 'rgba(100, 160, 220, 0.08)',
+        Thunderstorm: 'rgba(120, 60, 220, 0.10)',
+        Snow: 'rgba(220, 240, 255, 0.10)',
+        Mist: 'rgba(180, 190, 200, 0.08)',
+        Fog: 'rgba(180, 190, 200, 0.08)',
+        Haze: 'rgba(200, 180, 140, 0.08)',
     };
     const color = themes[condition] || 'rgba(255,255,255,0.04)';
     card.style.background = color;
@@ -210,6 +211,87 @@ function clearError() {
 
 function hideWeatherContent() {
     weatherContent.classList.add('hidden');
+}
+
+// ── Boot ─────────────────────────────────────────────────────
+// init() moved to bottom
+
+// ── Native Carousel Logic ────────────────────────────────────
+const slideData = [
+    { title: "Mystic Mountains", btnText: "Explore Component", src: "https://images.unsplash.com/photo-1494806812796-244fe51b774d?q=80&w=3534&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+    { title: "Urban Dreams", btnText: "Explore Component", src: "https://images.unsplash.com/photo-1518710843675-2540dd79065c?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+    { title: "Neon Nights", btnText: "Explore Component", src: "https://images.unsplash.com/photo-1590041794748-2d8eb73a571c?q=80&w=3456&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" },
+    { title: "Desert Whispers", btnText: "Explore Component", src: "https://images.unsplash.com/photo-1679420437432-80cfbf88986c?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" }
+];
+
+let currentSlide = 0;
+let carouselInterval;
+
+function initCarousel() {
+    const track = document.getElementById('carouselTrack');
+    const dotsContainer = document.getElementById('carouselDots');
+    if (!track) return;
+
+    // Inject slides
+    slideData.forEach((slide, idx) => {
+        const slideEl = document.createElement('div');
+        slideEl.className = 'carousel-slide' + (idx === 0 ? ' active' : '');
+        slideEl.innerHTML = `
+            <img src="${slide.src}" alt="${slide.title}">
+            <div class="slide-overlay">
+                <h3 class="slide-title">${slide.title}</h3>
+                <button class="slide-btn">${slide.btnText}</button>
+            </div>
+        `;
+        track.appendChild(slideEl);
+
+        // Inject dots
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.addEventListener('click', () => {
+            goToSlide(idx);
+            resetCarouselInterval();
+        });
+        dotsContainer.appendChild(dot);
+    });
+
+    document.getElementById('prevSlide')?.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        resetCarouselInterval();
+    });
+    document.getElementById('nextSlide')?.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        resetCarouselInterval();
+    });
+
+    startCarouselInterval();
+}
+
+function goToSlide(index) {
+    const track = document.getElementById('carouselTrack');
+    if (index < 0) index = slideData.length - 1;
+    if (index >= slideData.length) index = 0;
+
+    currentSlide = index;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    document.querySelectorAll('.carousel-slide').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentSlide);
+    });
+    document.querySelectorAll('.dot').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentSlide);
+    });
+}
+
+function startCarouselInterval() {
+    carouselInterval = setInterval(() => {
+        goToSlide(currentSlide + 1);
+    }, 5000);
+}
+
+function resetCarouselInterval() {
+    clearInterval(carouselInterval);
+    startCarouselInterval();
 }
 
 // ── Boot ─────────────────────────────────────────────────────
