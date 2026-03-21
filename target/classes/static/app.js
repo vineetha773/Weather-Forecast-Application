@@ -3,7 +3,10 @@
  * Fetches weather data from Spring Boot backend and renders it dynamically
  */
 
-const API_BASE = 'http://localhost:8080/api/weather';
+// Use localhost for direct file/LiveServer access, but relative path for Render Production
+const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+    ? 'http://localhost:8080/api/weather'
+    : '/api/weather';
 
 // DOM Elements
 const cityInput = document.getElementById('cityInput');
