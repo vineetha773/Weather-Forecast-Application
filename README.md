@@ -23,3 +23,8 @@ A beautiful, real-time weather forecasting application built with a robust Java 
 - Maven
 - A free OpenWeatherMap API key
 
+### Local Setup
+1. **Clone the repository:**
+   ```bash
+   git clone 
+<img width="780" height="878" alt="Image" src="https://github.com/user-attachments/assets/a4cb75c5-a9d5-49c9-8087-673f47325415" />
